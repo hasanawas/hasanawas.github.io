@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn on MineDoku reports</title>
+<style>body{font-family:system-ui,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;background:#2a1a10;color:#fff4dd}input,button{font-size:1rem;padding:10px;border-radius:10px;border:0;width:100%;box-sizing:border-box;margin-top:8px}button{background:#ff8a1e;color:#fff;font-weight:700;cursor:pointer}p{line-height:1.5}</style></head>
+<body>
+<h1>Turn on MineDoku reports</h1>
+<p>Type the email address where player reports should arrive, then press the button. This page is only for you: it never goes into the game.</p>
+<form id="f" method="POST" enctype="multipart/form-data">
+  <input type="email" id="email" required placeholder="you@example.com">
+  <input type="hidden" name="_subject" value="MineDoku reports: activation test">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="Message" value="This is the one-time test that turns on MineDoku player reports.">
+  <button type="submit">Send the activation email</button>
+</form>
+<p>Next: open the email from FormSubmit and click <b>Activate Form</b>. FormSubmit then shows a random code (it looks like <code>a1b2c3d4e5...</code>). Send that code to Claude in the project thread. The game uses the code, so your address is never in the game.</p>
+<script>document.getElementById('f').addEventListener('submit',e=>{e.target.action='https://formsubmit.co/'+encodeURIComponent(document.getElementById('email').value.trim());});</script>
+</body></html>
